@@ -3,11 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>การบ้านของฉัน</title>
+  <title>ที่นั่งชิว · คาเฟ่ในตัวเมืองยะลา</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>การบ้านของฉัน</h1>
+  <header class="hero">
+    <div class="hero-decor" aria-hidden="true">
+      <span class="bean bean-1"></span>
+      <span class="bean bean-2"></span>
+      <span class="bean bean-3"></span>
+      <span class="bean bean-4"></span>
+      <span class="bean bean-5"></span>
+      <span class="bean bean-6"></span>
+      <span class="bean bean-7"></span>
+      <span class="bean bean-8"></span>
+      <span class="cup cup-1"><i class="steam"></i></span>
+      <span class="cup cup-2"><i class="steam"></i></span>
+      <span class="cup-ice"></span>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">YALA COFFEE GUIDE</p>
+      <h1>ที่นั่ง<span>ชิว</span></h1>
+      <p class="tagline">ค้นหาคาเฟ่ รสละมุน ในตัวเมืองยะลา</p>
+      <p class="intro">ที่นั่งชิล มุมถ่ายรูป กาแฟคั่วเอง เลือกที่ถูกใจแล้วกดดูแผนที่ได้เลย</p>
+
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="พิมพ์ชื่อคาเฟ่ หรือย่าน เช่น สะเตง, ตลาดเก่า" aria-label="ค้นหาคาเฟ่">
+        <button id="searchButton" type="button">ค้นหาคาเฟ่</button>
+      </div>
+      <p class="hint">ลองค้นหา: นั่งชิว · กาแฟ · เบเกอรี่ · ยะลาเมือง · สะเตง · วิว</p>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="mood-section">
+      <h2 class="mood-heading">วันนี้อยากไปแนวไหน?</h2>
+      <p class="mood-sub">เลือก mood แล้วเราจะช่วยเลือกคาเฟ่ให้</p>
+      <div id="moodFilters" class="mood-filters"></div>
+      <p id="moodNote" class="mood-note" hidden></p>
+    </section>
+
+    <section class="manage-section">
+      <button id="addCafeButton" type="button" class="add-button">+ เพิ่มร้านคาเฟ่</button>
+      <div id="cafeFormPanel" class="cafe-form" hidden>
+        <h3 id="formTitle">เพิ่มร้านคาเฟ่</h3>
+        <div class="form-grid">
+          <label>ชื่อร้าน <input id="fieldName" type="text" placeholder="ชื่อคาเฟ่"></label>
+          <label>ย่าน <input id="fieldZone" type="text" placeholder="เช่น สะเตง"></label>
+          <label class="wide">รายละเอียด <textarea id="fieldDetail" rows="2" placeholder="บรรยากาศ เมนูเด่น"></textarea></label>
+          <label>แท็ก (คั่นด้วย ,) <input id="fieldTags" type="text" placeholder="นั่งชิว, กาแฟ"></label>
+          <label>เวลาเปิดปิด <input id="fieldHours" type="text" placeholder="ทุกวัน 08:00–18:00 น."></label>
+          <label>โทร <input id="fieldPhone" type="text"></label>
+          <label>ลิงก์แผนที่ <input id="fieldMap" type="text" placeholder="https://..."></label>
+          <label>ลิงก์ Instagram <input id="fieldIg" type="text"></label>
+          <label class="wide">ลิงก์รูปภาพ <input id="fieldImage" type="text"></label>
+        </div>
+        <div class="form-actions">
+          <button id="saveCafeButton" type="button">บันทึก</button>
+          <button id="cancelCafeButton" type="button">ยกเลิก</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="result-bar">
+      <h2 id="resultTitle">คาเฟ่ทั้งหมดในตัวเมืองยะลา</h2>
+      <span id="resultCount" class="count"></span>
+    </div>
+    <div id="cafeList" class="cafe-grid"></div>
+    <p id="emptyMessage" class="empty" hidden>ไม่พบคาเฟ่ที่ตรงกับคำค้นหา ลองคำอื่นดูนะครับ</p>
+  </main>
+
+  <footer class="footer">
+    <p>ที่นั่งชิว · รวมคาเฟ่ในตัวเมืองยะลาเพียงที่เดียว</p>
+    <p class="credit">ข้อมูลคาเฟ่จาก <a href="https://www.paknaidi.com/cafes-in-yala/" target="_blank" rel="noopener noreferrer">paknaidi.com</a> · รูปภาพจาก <a href="https://www.sararif.com/category/reviews/restuarant/" target="_blank" rel="noopener noreferrer">sararif.com</a></p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
