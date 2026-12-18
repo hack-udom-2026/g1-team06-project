@@ -761,19 +761,19 @@ function normalizeCafe(cafe) {
 }
 
 async function loadCafes() {
-  const response = await fetch("/api/cafes");
-  let list = await response.json();
+  const stateResponse = await fetch("/api/cafes/seeded");
+  const state = await stateResponse.json();
 
-  if (list.length === 0) {
-    const seedResponse = await fetch("/api/cafes/seed", {
+  if (!state.seeded) {
+    await fetch("/api/cafes/seed", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ cafes: initialCafes })
     });
-    list = await seedResponse.json();
   }
 
-  cafes = list.map(normalizeCafe);
+  const response = await fetch("/api/cafes");
+  cafes = (await response.json()).map(normalizeCafe);
   updateView();
 }
 
@@ -830,15 +830,8 @@ async function saveCafe() {
     return;
   }
 
-  const saved = normalizeCafe(await response.json());
-  if (isEditing) {
-    cafes = cafes.map((cafe) => (cafe.id === saved.id ? saved : cafe));
-  } else {
-    cafes.push(saved);
-  }
-
   closeCafeForm();
-  updateView();
+  await loadCafes();
 }
 
 async function deleteCafe(cafe) {
@@ -852,9 +845,8 @@ async function deleteCafe(cafe) {
     return;
   }
 
-  cafes = cafes.filter((item) => item.id !== cafe.id);
   favorites.delete(cafe.name);
-  updateView();
+  await loadCafes();
 }
 
 addCafeButton.addEventListener("click", () => openCafeForm(null));

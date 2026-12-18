@@ -7,14 +7,22 @@ const app = express();
 app.use(express.json());
 
 let cafes = [];
+let seeded = false;
 let nextId = 1;
 
 app.get("/api/cafes", (req, res) => {
   res.json(cafes);
 });
 
+app.get("/api/cafes/seeded", (req, res) => {
+  res.json({ seeded: seeded });
+});
+
 app.post("/api/cafes/seed", (req, res) => {
-  cafes = (req.body.cafes || []).map((cafe) => ({ ...cafe, id: String(nextId++) }));
+  if (!seeded) {
+    cafes = (req.body.cafes || []).map((cafe) => ({ ...cafe, id: String(nextId++) }));
+    seeded = true;
+  }
   res.json(cafes);
 });
 
@@ -25,6 +33,7 @@ app.post("/api/cafes", (req, res) => {
   }
   const cafe = { ...req.body, name, id: String(nextId++) };
   cafes.push(cafe);
+  seeded = true;
   res.status(201).json(cafe);
 });
 
