@@ -412,7 +412,50 @@ const imageLinks = {
   "BLACK BLOOD Roastery": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/19213522/black-blood-roastery-cover.webp",
   "Soulbrew Cafe & Bistro": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/10040346/soulbrew-specialty-cafe-bistro-cover.webp",
   "ร้านใส่นม สาขายะลา": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/10035419/ransainm-sakhayala-cover.webp",
-  "Cha Ceylon": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/10031206/chaceylon-by-kruwaasah-cover.webp"
+  "Cha Ceylon": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/10031206/chaceylon-by-kruwaasah-cover.webp",
+  "Rest Mood Cafe": "https://www.paknaidi.com/wp-content/uploads/2026/08/Rest_Mood_Cafe.webp",
+  "Crema Cloud": "https://www.paknaidi.com/wp-content/uploads/2026/08/Crema_Cloud.webp",
+  "Cafe de Yanni": "https://www.paknaidi.com/wp-content/uploads/2026/08/Cafe_de_yanni.webp",
+  "Soulbar.café": "https://www.paknaidi.com/wp-content/uploads/2026/08/Soul_bar.webp",
+  "Theory café": "https://www.paknaidi.com/wp-content/uploads/2026/08/Theory_cafe.webp",
+  "GAM": "https://www.paknaidi.com/wp-content/uploads/2026/08/GAM.webp",
+  "Noklok Cafe (นอกโลกคาเฟ่)": "https://www.paknaidi.com/wp-content/uploads/2026/08/NokLok_cafe.webp",
+  "Craftfee Bar": "https://www.paknaidi.com/wp-content/uploads/2026/08/Craftfee_Bar.webp",
+  "Littlewhite Gelatohouse": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2024/11/06161128/Little-White-%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88%E0%B8%A1%E0%B8%B4%E0%B8%99%E0%B8%B4%E0%B8%A1%E0%B8%AD%E0%B8%A5-%E0%B9%83%E0%B8%88%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%A2%E0%B8%B0%E0%B8%A5%E0%B8%B2-%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%AA%E0%B8%A7%E0%B8%A2-%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%A2-1-scaled.jpg",
+  "Share Coffee ยะลา": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2025/07/08094442/Share-Coffee-%E0%B8%84%E0%B8%B2%E0%B9%80%E0%B8%9F%E0%B9%88%E0%B8%AA%E0%B8%87%E0%B8%9A%E0%B9%86-%E0%B9%83%E0%B8%99%E0%B8%A2%E0%B8%B0%E0%B8%A5%E0%B8%B2-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A1%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%84%E0%B8%B8%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99-2-scaled.jpg",
+  "ร้านสนทนา": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/10035457/ransnthna-halal-01.webp",
+  "Friend Coffee": "https://pub-fe156f921552457ea366c2008a983282.r2.dev/wp-content/uploads/2026/08/10031656/friend-coffee-s-1-cover.webp",
+  "Maki Cafe": "https://s1-th.alongwalker.co/wp-content/uploads/2024/07/image-6848500c08d293ef73e0be5068ba8af0-166ee8137e361719d429669d6e923240.jpg",
+  "CLOVE cafe": "https://s1-th.alongwalker.co/wp-content/uploads/2024/07/image-6848500c08d293ef73e0be5068ba8af0-0f18a1c2693543b8ddc4c4f216680e20.jpg",
+  "Tu Cafe Yala": "https://s1-th.alongwalker.co/wp-content/uploads/2024/10/image-6a0822fc7172b3594b77cda5390f1d40-1ea5fd8c45afe025fd647fcff97d9d9f.jpg",
+  "RayRon Cafe": "https://spmcnews.com/wp-content/uploads/2021/07/CC5CBD66-7C2C-4BC9-B0BF-D29A47DE6A97-1024x683.jpeg",
+  "ประชาชง": "https://explorersclub.baanlaesuan.com/app/uploads/2024/05/%E0%B8%A2%E0%B8%B0%E0%B8%A5%E0%B8%B2-01EXC_Inside-25-1024x683.jpg",
+  "Nous.homecafe": "https://santaihalalthai.com/wp-content/uploads/2025/09/noushomecafeyala.png",
+  "Remind Coffee & Roastery": "https://platform-api.makanhalalguide.com/uploads/images/image-1687582053822.png",
+  "Cat Cafe Yala": "https://platform-api.makanhalalguide.com/uploads/images/image-1676881085557.png",
+  "Oxycafe": "https://platform-api.makanhalalguide.com/uploads/images/image-1725244487378.png",
+  "APE Coffee & Roastery": "https://img4.restaurantguru.com/w550/h367/r37b-APE-KAFFE-interior-2026-09.jpg",
+  "LUPIN": "https://img.restaurantguru.com/w550/h367/raab-interior-Lupin-coffee.jpg",
+  "Million Yala": "https://img4.restaurantguru.com/w550/h367/re99-Million-design-2026-06-1.jpg",
+  "FALSETTO BISTRO": "https://img.restaurantguru.com/w550/h367/r6ff-FALSETTO-BISTRO-interior-2022-08.jpg",
+  "The Secret Coff": "https://img3.restaurantguru.com/w550/h367/r553-The-secret-coff-interior-2025-05.jpg",
+  "BOB Slowbar": "https://img4.restaurantguru.com/w550/h367/rc62-interior-Bob-Slowbar-2026-11.jpg",
+  "Coffee Garage": "https://img4.restaurantguru.com/w550/h367/r087-Coffee-Garage-interior-2026-10.jpg",
+  "Monte Home Cafe": "https://img.restaurantguru.com/w550/h367/rf61-design-Monte-home-cafe-2025-03.jpg",
+  "Tujohbelas.1": "https://img.restaurantguru.com/w550/h367/rd68-design-Tujohbelas-1-17-1-2025-03-1.jpg",
+  "iKKO": "https://img4.restaurantguru.com/w550/h367/r2ad-iKKO-coffee.jpg",
+  "FangThon": "https://img.restaurantguru.com/w550/h367/r324-FANG-THON-Cafe-design.jpg",
+  "Front Coffee & Roti x Garden": "https://img.restaurantguru.com/w550/h367/r277-FRONT-Coffee-and-Roti-design-2025-03.jpg",
+  "ข้าว คาเฟ่ (Rice Kafe’)": "https://img.restaurantguru.com/w550/h367/r38d-Rice-kafe-design.jpg",
+  "Make Cafe’": "https://img3.restaurantguru.com/w550/h367/rb02-dishes-Make-cafe-yala.jpg",
+  "Lobby Cafe": "https://img3.restaurantguru.com/w550/h367/r4d2-Lobby-cafe-design-2025-07.jpg",
+  "Why Coffee Cafe": "https://img.restaurantguru.com/w550/h367/r475-interior-Why-coffee-cafe.jpg",
+  "Marzano": "https://mytjjrcrjzwxtgpvcghf.supabase.co/storage/v1/object/sign/site-images/1794367326252-7hnvn6.webp?token=eyJraWQiOiJlNDhlZTQ2MS03ZjE3LTQ4MzktOTVhNC1jMzAwNDE0OGI2NjIiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJzaXRlLWltYWdlcy8xNzk0MzY3MzI2MjUyLTdobnZuNi53ZWJwIiwic2NvcGUiOiJkb3dubG9hZCIsImlhdCI6MTc5NDM2NzMyNiwiZXhwIjoyMTA5NzI3MzI2fQ.v2z38c12kAdFNwfm3W2NtInkZviFIr9cawH2VVFi9ps",
+  "สุวรรณรส": "https://storage.googleapis.com/tripniceday/uploads/places/1721321283233.jpg",
+  "Nhai Cafe": "https://img.wongnai.com/p/1920x0/2021/05/11/cc9575b6a0cf421e96e0bb7481b48295.jpg",
+  "SAFE ZONE COFFEE": "https://img.wongnai.com/p/1920x0/2024/07/20/6ad212b11b614f16aa839633ecee371b.jpg",
+  "Sao Cafe Yala": "https://img.wongnai.com/p/1920x0/2024/01/31/82f2c6159792480a87c50c691245d25f.jpg",
+  "Piccolo cafe’": "https://img.wongnai.com/p/1920x0/2019/10/15/24e65d6cbc0b44f5a39ba501e39be5a7.jpg"
 };
 
 const moodCategories = [
@@ -650,6 +693,14 @@ function renderCafes(list) {
       picture.className = "cover-img";
       picture.src = cafe.image;
       picture.alt = cafe.name;
+      picture.addEventListener("error", () => {
+        picture.remove();
+        cover.classList.add("cover-empty");
+        const emoji = document.createElement("span");
+        emoji.className = "cover-emoji";
+        emoji.textContent = coverEmoji(cafe);
+        cover.prepend(emoji);
+      });
       cover.append(picture);
     } else {
       cover.classList.add("cover-empty");
@@ -1077,6 +1128,20 @@ async function loadReviews() {
   }
 }
 
+async function syncMissingImages() {
+  await Promise.all(cafes.map(async (cafe) => {
+    const image = imageLinks[cafe.name];
+    if (cafe.image === "" && image) {
+      cafe.image = image;
+      await fetch("/api/cafes/" + encodeURIComponent(cafe.id), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: image })
+      });
+    }
+  }));
+}
+
 async function loadCafes() {
   const stateResponse = await fetch("/api/cafes/seeded");
   const state = await stateResponse.json();
@@ -1091,6 +1156,7 @@ async function loadCafes() {
 
   const response = await fetch("/api/cafes");
   cafes = (await response.json()).map(normalizeCafe);
+  await syncMissingImages();
   await loadReviews();
   updateView();
 }
