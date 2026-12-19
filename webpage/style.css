@@ -292,8 +292,10 @@ body {
   border: 0;
   background: linear-gradient(135deg, var(--accent), #8f5f3d);
   color: #fff8ef;
-  font-weight: 700;
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 1px;
   padding: 12px 24px;
   border-radius: 999px;
   cursor: pointer;
