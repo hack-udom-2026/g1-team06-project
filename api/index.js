@@ -4,26 +4,38 @@ import { httpServerHandler } from "cloudflare:node";
 import { env } from "cloudflare:workers";
 
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: "3mb" }));
 
 let dbReady = null;
 
 function ensureDb() {
   if (dbReady === null) {
-    dbReady = env.DB.prepare(`
-      CREATE TABLE IF NOT EXISTS cafes (
-        id TEXT PRIMARY KEY,
-        name TEXT NOT NULL,
-        zone TEXT NOT NULL DEFAULT '',
-        detail TEXT NOT NULL DEFAULT '',
-        tags TEXT NOT NULL DEFAULT '[]',
-        hours TEXT NOT NULL DEFAULT '',
-        phone TEXT NOT NULL DEFAULT '',
-        map TEXT NOT NULL DEFAULT '',
-        ig TEXT NOT NULL DEFAULT '',
-        image TEXT NOT NULL DEFAULT ''
-      )
-    `).run();
+    dbReady = Promise.all([
+      env.DB.prepare(`
+        CREATE TABLE IF NOT EXISTS cafes (
+          id TEXT PRIMARY KEY,
+          name TEXT NOT NULL,
+          zone TEXT NOT NULL DEFAULT '',
+          detail TEXT NOT NULL DEFAULT '',
+          tags TEXT NOT NULL DEFAULT '[]',
+          hours TEXT NOT NULL DEFAULT '',
+          phone TEXT NOT NULL DEFAULT '',
+          map TEXT NOT NULL DEFAULT '',
+          ig TEXT NOT NULL DEFAULT '',
+          image TEXT NOT NULL DEFAULT ''
+        )
+      `).run(),
+      env.DB.prepare(`
+        CREATE TABLE IF NOT EXISTS reviews (
+          id TEXT PRIMARY KEY,
+          cafe_id TEXT NOT NULL,
+          name TEXT NOT NULL DEFAULT '',
+          rating INTEGER NOT NULL DEFAULT 5,
+          comment TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )
+      `).run()
+    ]);
   }
   return dbReady;
 }
@@ -55,12 +67,38 @@ app.get("/api/cafes", async (req, res) => {
   res.json(await allCafes());
 });
 
-app.get("/api/cafes/seeded", (req, res) => {
-  res.json({ seeded: true });
+app.get("/api/cafes/seeded", async (req, res) => {
+  await ensureDb();
+  const row = await env.DB.prepare("SELECT COUNT(*) AS count FROM cafes").first();
+  res.json({ seeded: row.count > 0 });
 });
 
 app.post("/api/cafes/seed", async (req, res) => {
   await ensureDb();
+  const row = await env.DB.prepare("SELECT COUNT(*) AS count FROM cafes").first();
+  if (row.count === 0) {
+    const list = Array.isArray((req.body || {}).cafes) ? req.body.cafes : [];
+    for (const cafe of list) {
+      const name = String(cafe.name || "").trim();
+      if (name === "") {
+        continue;
+      }
+      await env.DB.prepare(
+        "INSERT INTO cafes (id, name, zone, detail, tags, hours, phone, map, ig, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(
+        crypto.randomUUID(),
+        name,
+        String(cafe.zone || ""),
+        String(cafe.detail || ""),
+        JSON.stringify(Array.isArray(cafe.tags) ? cafe.tags : []),
+        String(cafe.hours || ""),
+        String(cafe.phone || ""),
+        String(cafe.map || ""),
+        String(cafe.ig || ""),
+        String(cafe.image || "")
+      ).run();
+    }
+  }
   res.json(await allCafes());
 });
 
@@ -124,6 +162,42 @@ app.delete("/api/cafes/:id", async (req, res) => {
   }
   await env.DB.prepare("DELETE FROM cafes WHERE id = ?").bind(req.params.id).run();
   res.status(204).end();
+});
+
+app.get("/api/reviews", async (req, res) => {
+  await ensureDb();
+  const { results } = await env.DB.prepare("SELECT * FROM reviews ORDER BY rowid DESC").all();
+  res.json(results);
+});
+
+app.post("/api/cafes/:id/reviews", async (req, res) => {
+  await ensureDb();
+  const cafe = await env.DB.prepare("SELECT id FROM cafes WHERE id = ?").bind(req.params.id).first();
+  if (!cafe) {
+    return res.status(404).json({ error: "ไม่พบร้านคาเฟ่" });
+  }
+
+  const body = req.body || {};
+  const comment = String(body.comment || "").trim();
+  const rating = Number(body.rating);
+  if (comment === "") {
+    return res.status(400).json({ error: "กรุณาพิมพ์รีวิวก่อนครับ" });
+  }
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    return res.status(400).json({ error: "ให้คะแนน 1 ถึง 5 ดาวครับ" });
+  }
+
+  const review = await env.DB.prepare(
+    "INSERT INTO reviews (id, cafe_id, name, rating, comment, created_at) VALUES (?, ?, ?, ?, ?, datetime('now')) RETURNING *"
+  ).bind(
+    crypto.randomUUID(),
+    req.params.id,
+    String(body.name || "").trim() || "ไม่ระบุชื่อ",
+    rating,
+    comment
+  ).first();
+
+  res.status(201).json(review);
 });
 
 createServer(app).listen(8080);

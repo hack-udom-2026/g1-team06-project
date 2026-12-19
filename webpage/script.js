@@ -399,7 +399,10 @@ const igLinks = {
   "Soulbrew Cafe & Bistro": "https://www.instagram.com/soulbrew.cafe.yala/",
   "The Secret Coff": "https://www.instagram.com/thesecret.coff",
   "SAFE ZONE COFFEE": "https://www.instagram.com/safezone_coffee.07/",
-  "Sana Matcha": "https://www.instagram.com/sanamatcha.yala"
+  "Sana Matcha": "https://www.instagram.com/sanamatcha.yala",
+  "Draft Coffee Space": "https://www.instagram.com/draft.coffeespace/",
+  "Feeldesign Coffee": "https://www.instagram.com/feeldesigncoffee/",
+  "Million Yala": "https://www.instagram.com/million.yala/"
 };
 
 const imageLinks = {
@@ -521,6 +524,101 @@ let activeMood = null;
 let showFavoritesOnly = false;
 let editingId = null;
 const favorites = new Set();
+const openReviewPanels = new Set();
+let reviewsByCafe = {};
+
+const coverUploadInput = document.createElement("input");
+coverUploadInput.type = "file";
+coverUploadInput.accept = "image/*";
+coverUploadInput.hidden = true;
+document.body.append(coverUploadInput);
+
+let uploadCafeId = null;
+
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const image = new Image();
+      image.onload = () => {
+        const scale = Math.min(1, 640 / image.width);
+        const width = Math.max(1, Math.round(image.width * scale));
+        const height = Math.max(1, Math.round(image.height * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.75));
+      };
+      image.onerror = reject;
+      image.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+coverUploadInput.addEventListener("change", async () => {
+  const cafeId = uploadCafeId;
+  uploadCafeId = null;
+  const file = coverUploadInput.files[0];
+  coverUploadInput.value = "";
+  if (!file || cafeId === null) {
+    return;
+  }
+
+  try {
+    const dataUrl = await resizeImage(file);
+    const response = await fetch("/api/cafes/" + encodeURIComponent(cafeId), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ image: dataUrl })
+    });
+    if (!response.ok) {
+      alert("อัปโหลดรูปไม่สำเร็จครับ");
+      return;
+    }
+    const updated = await response.json();
+    const cafe = cafes.find((item) => item.id === cafeId);
+    if (cafe) {
+      cafe.image = updated.image || "";
+    }
+    updateView();
+  } catch {
+    alert("อ่านไฟล์รูปไม่ได้ครับ ลองเลือกรูปอื่น");
+  }
+});
+
+const coverTagPriority = [
+  ["มัทฉะ", "🍵"],
+  ["ชา", "🧋"],
+  ["บิงซู", "🍧"],
+  ["เบเกอรี่", "🧁"],
+  ["เค้ก", "🍰"],
+  ["ของหวาน", "🍮"],
+  ["อาหาร", "🍝"],
+  ["ฮาลาล", "🍛"],
+  ["วิว", "🏞️"],
+  ["ธรรมชาติ", "🌿"],
+  ["สวน", "🌳"],
+  ["ถ่ายรูป", "📸"],
+  ["ทำงาน", "💻"],
+  ["อ่านหนังสือ", "📚"],
+  ["ตลาด", "🛍️"],
+  ["คั่วเอง", "🫘"],
+  ["เครื่องดื่ม", "🥤"],
+  ["วัยรุ่น", "🥤"],
+  ["ของกินพื้นเมือง", "🍚"]
+];
+
+function coverEmoji(cafe) {
+  for (const [tag, emoji] of coverTagPriority) {
+    if (cafe.tags.includes(tag)) {
+      return emoji;
+    }
+  }
+  return "☕";
+}
 
 function renderCafes(list) {
   cafeList.innerHTML = "";
@@ -554,8 +652,22 @@ function renderCafes(list) {
       picture.alt = cafe.name;
       cover.append(picture);
     } else {
-      cover.textContent = cafe.name.slice(0, 2);
+      cover.classList.add("cover-empty");
+      const emoji = document.createElement("span");
+      emoji.className = "cover-emoji";
+      emoji.textContent = coverEmoji(cafe);
+      cover.append(emoji);
     }
+
+    const coverButton = document.createElement("button");
+    coverButton.type = "button";
+    coverButton.className = "cover-upload";
+    coverButton.textContent = cafe.image !== "" ? "📷 เปลี่ยนรูป" : "📷 เพิ่มรูปปก";
+    coverButton.addEventListener("click", () => {
+      uploadCafeId = cafe.id;
+      coverUploadInput.click();
+    });
+    cover.append(coverButton);
 
     const zone = document.createElement("span");
     zone.className = "zone";
@@ -589,6 +701,15 @@ function renderCafes(list) {
       phone.className = "info";
       phone.textContent = `โทร: ${cafe.phone}`;
       card.append(phone);
+    }
+
+    const cafeReviews = reviewsByCafe[cafe.id] || [];
+
+    if (cafeReviews.length > 0) {
+      const ratingLine = document.createElement("p");
+      ratingLine.className = "info rating";
+      ratingLine.textContent = `คะแนนเฉลี่ย ${averageRating(cafeReviews)}/5 ★ จาก ${cafeReviews.length} รีวิว`;
+      card.append(ratingLine);
     }
 
     const actions = document.createElement("div");
@@ -627,6 +748,21 @@ function renderCafes(list) {
     googleLink.rel = "noopener noreferrer";
     googleLink.textContent = "รีวิว Google ↗";
 
+    const reviewButton = document.createElement("button");
+    reviewButton.type = "button";
+    reviewButton.className = "manage-button review-toggle";
+    reviewButton.textContent = openReviewPanels.has(cafe.id)
+      ? "ซ่อนรีวิว"
+      : (cafeReviews.length > 0 ? `รีวิว (${cafeReviews.length})` : "รีวิว");
+    reviewButton.addEventListener("click", () => {
+      if (openReviewPanels.has(cafe.id)) {
+        openReviewPanels.delete(cafe.id);
+      } else {
+        openReviewPanels.add(cafe.id);
+      }
+      updateView();
+    });
+
     const editButton = document.createElement("button");
     editButton.type = "button";
     editButton.className = "manage-button";
@@ -639,8 +775,9 @@ function renderCafes(list) {
     deleteButton.textContent = "ลบ";
     deleteButton.addEventListener("click", () => deleteCafe(cafe));
 
-    actions.append(mapLink, igLink, tiktokLink, googleLink, editButton, deleteButton);
+    actions.append(mapLink, igLink, tiktokLink, googleLink, reviewButton, editButton, deleteButton);
     card.append(actions);
+    card.append(buildReviewPanel(cafe, cafeReviews));
 
     if (cafe.tags.length > 0) {
       const tags = document.createElement("div");
@@ -651,6 +788,126 @@ function renderCafes(list) {
 
     cafeList.append(card);
   }
+}
+
+function buildReviewPanel(cafe, cafeReviews) {
+  const panel = document.createElement("div");
+  panel.className = "review-panel";
+  panel.hidden = !openReviewPanels.has(cafe.id);
+
+  const heading = document.createElement("h4");
+  heading.textContent = "รีวิวจากคนที่ไปแล้ว";
+  panel.append(heading);
+
+  if (cafeReviews.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "review-empty";
+    empty.textContent = "ยังไม่มีรีวิว เป็นคนแรกที่รีวิวร้านนี้สิครับ";
+    panel.append(empty);
+  }
+
+  for (const review of cafeReviews) {
+    const item = document.createElement("div");
+    item.className = "review-item";
+
+    const head = document.createElement("div");
+    head.className = "review-head";
+    const who = document.createElement("span");
+    who.textContent = review.name;
+    const stars = document.createElement("span");
+    stars.className = "review-stars";
+    stars.textContent = starText(review.rating);
+    head.append(who, stars);
+
+    const comment = document.createElement("p");
+    comment.className = "review-comment";
+    comment.textContent = review.comment;
+    item.append(head, comment);
+
+    const dateText = formatDate(review.created_at);
+    if (dateText !== "") {
+      const date = document.createElement("p");
+      date.className = "review-date";
+      date.textContent = dateText;
+      item.append(date);
+    }
+
+    panel.append(item);
+  }
+
+  const form = document.createElement("div");
+  form.className = "review-form";
+
+  const nameInput = document.createElement("input");
+  nameInput.type = "text";
+  nameInput.placeholder = "ชื่อของคุณ (ไม่ใส่ก็ได้)";
+
+  const starsRow = document.createElement("div");
+  starsRow.className = "stars-input";
+  const starsLabel = document.createElement("span");
+  starsLabel.className = "review-label";
+  starsLabel.textContent = "ให้คะแนน";
+  starsRow.append(starsLabel);
+
+  let selectedRating = 5;
+  const starButtons = [];
+  for (let star = 1; star <= 5; star++) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "star-button";
+    button.textContent = "★";
+    button.setAttribute("aria-label", star + " ดาว");
+    button.addEventListener("click", () => {
+      selectedRating = star;
+      for (const [index, other] of starButtons.entries()) {
+        other.classList.toggle("active", index < selectedRating);
+      }
+    });
+    starButtons.push(button);
+    starsRow.append(button);
+  }
+  for (const [index, button] of starButtons.entries()) {
+    button.classList.toggle("active", index < selectedRating);
+  }
+
+  const commentInput = document.createElement("textarea");
+  commentInput.rows = 2;
+  commentInput.placeholder = "รีวิวบรรยากาศ เมนู มุมถ่ายรูป...";
+
+  const submitButton = document.createElement("button");
+  submitButton.type = "button";
+  submitButton.className = "review-submit";
+  submitButton.textContent = "โพสต์รีวิว";
+  submitButton.addEventListener("click", async () => {
+    const comment = commentInput.value.trim();
+    if (comment === "") {
+      alert("พิมพ์รีวิวก่อนครับ");
+      return;
+    }
+
+    const response = await fetch("/api/cafes/" + encodeURIComponent(cafe.id) + "/reviews", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: nameInput.value.trim(), rating: selectedRating, comment: comment })
+    });
+
+    if (!response.ok) {
+      alert("ส่งรีวิวไม่สำเร็จครับ");
+      return;
+    }
+
+    const review = normalizeReview(await response.json());
+    if (!reviewsByCafe[cafe.id]) {
+      reviewsByCafe[cafe.id] = [];
+    }
+    reviewsByCafe[cafe.id].unshift(review);
+    updateView();
+  });
+
+  form.append(nameInput, starsRow, commentInput, submitButton);
+  panel.append(form);
+
+  return panel;
 }
 
 function getVisibleCafes() {
@@ -721,6 +978,21 @@ function renderMoodFilters() {
   }
 }
 
+function updateHeroStats() {
+  const statCafes = document.getElementById("statCafes");
+  if (statCafes) {
+    statCafes.textContent = cafes.length;
+  }
+  const statReviews = document.getElementById("statReviews");
+  if (statReviews) {
+    let total = 0;
+    for (const list of Object.values(reviewsByCafe)) {
+      total += list.length;
+    }
+    statReviews.textContent = total;
+  }
+}
+
 function updateView() {
   renderMoodFilters();
 
@@ -737,12 +1009,13 @@ function updateView() {
     if (searchInput.value.trim() !== "") {
       resultTitle.textContent = `ผลการค้นหา “${searchInput.value.trim()}”`;
     } else {
-      resultTitle.textContent = "คาเฟ่ทั้งหมดในตัวเมืองยะลา";
+      resultTitle.textContent = "คาเฟ่ทั้งหมดในยะลา";
     }
     moodNote.hidden = true;
   }
 
   renderCafes(getVisibleCafes());
+  updateHeroStats();
 }
 
 function normalizeCafe(cafe) {
@@ -760,6 +1033,50 @@ function normalizeCafe(cafe) {
   };
 }
 
+function starText(rating) {
+  return "★".repeat(rating) + "☆".repeat(5 - rating);
+}
+
+function averageRating(list) {
+  const total = list.reduce((sum, review) => sum + review.rating, 0);
+  return Math.round((total / list.length) * 10) / 10;
+}
+
+function formatDate(value) {
+  if (!value) {
+    return "";
+  }
+  const date = new Date(String(value).replace(" ", "T") + "Z");
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+  return date.toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function normalizeReview(review) {
+  return {
+    id: review.id,
+    cafe_id: review.cafe_id,
+    name: review.name || "ไม่ระบุชื่อ",
+    rating: Number(review.rating) || 5,
+    comment: review.comment || "",
+    created_at: review.created_at || ""
+  };
+}
+
+async function loadReviews() {
+  const response = await fetch("/api/reviews");
+  const list = await response.json();
+  reviewsByCafe = {};
+  for (const review of list) {
+    const item = normalizeReview(review);
+    if (!reviewsByCafe[item.cafe_id]) {
+      reviewsByCafe[item.cafe_id] = [];
+    }
+    reviewsByCafe[item.cafe_id].push(item);
+  }
+}
+
 async function loadCafes() {
   const stateResponse = await fetch("/api/cafes/seeded");
   const state = await stateResponse.json();
@@ -774,6 +1091,7 @@ async function loadCafes() {
 
   const response = await fetch("/api/cafes");
   cafes = (await response.json()).map(normalizeCafe);
+  await loadReviews();
   updateView();
 }
 

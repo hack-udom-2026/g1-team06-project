@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ที่นั่งชิว · คาเฟ่ในตัวเมืองยะลา</title>
+  <meta name="description" content="รวมคาเฟ่น่านั่งชิวทั่วยะลา พร้อมรีวิวจากผู้ใช้ เวลาเปิดปิด และแผนที่ทุกร้าน เลือกร้านที่ใช่ก่อนออกจากบ้าน">
+  <title>ที่นั่งชิว · คู่มือคาเฟ่ยะลา ครบทุกย่าน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mitr:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,27 +28,35 @@
     <div class="hero-inner">
       <p class="eyebrow">YALA COFFEE GUIDE</p>
       <h1>ที่นั่ง<span>ชิว</span></h1>
-      <p class="tagline">ค้นหาคาเฟ่ รสละมุน ในตัวเมืองยะลา</p>
-      <p class="intro">ที่นั่งชิล มุมถ่ายรูป กาแฟคั่วเอง เลือกที่ถูกใจแล้วกดดูแผนที่ได้เลย</p>
+      <p class="intro">ไม่ว่าวันนี้อยากหามุมถ่ายรูป กาแฟคั่วเอง หรือโต๊ะเงียบ ๆ ไว้อ่านหนังสือ ทุกร้านมีเวลาเปิดปิด แผนที่ และรีวิวจากคนไปจริง ให้คุณเลือกร้านที่ใช่ก่อนออกจากบ้าน</p>
+
+      <div class="hero-stats">
+        <span class="hero-stat"><strong id="statCafes">–</strong> คาเฟ่ทั่วยะลา</span>
+        <span class="hero-stat"><strong id="statReviews">0</strong> รีวิวจากผู้ใช้</span>
+        <span class="hero-stat">พร้อมแผนที่ทุกร้าน</span>
+      </div>
 
       <div class="search-box">
-        <input id="searchInput" type="text" placeholder="พิมพ์ชื่อคาเฟ่ หรือย่าน เช่น สะเตง, ตลาดเก่า" aria-label="ค้นหาคาเฟ่">
+        <input id="searchInput" type="text" placeholder="ลองพิมพ์ชื่อร้านหรือย่าน เช่น สะเตง, ตลาดเก่า, มัทฉะ" aria-label="ค้นหาคาเฟ่">
         <button id="searchButton" type="button">ค้นหาคาเฟ่</button>
       </div>
-      <p class="hint">ลองค้นหา: นั่งชิว · กาแฟ · เบเกอรี่ · ยะลาเมือง · สะเตง · วิว</p>
+      <p class="hint">หมวดยอดนิยม: นั่งชิว · กาแฟคั่วเอง · เบเกอรี่ · มัทฉะ · ถ่ายรูป · วิวสวย</p>
     </div>
   </header>
 
   <main class="content">
     <section class="mood-section">
       <h2 class="mood-heading">วันนี้อยากไปแนวไหน?</h2>
-      <p class="mood-sub">เลือก mood แล้วเราจะช่วยเลือกคาเฟ่ให้</p>
+      <p class="mood-sub">กดเลือกโหมดที่ตรงใจ เราคัดร้านที่เหมาะกับคาบนี้ให้ทันที</p>
       <div id="moodFilters" class="mood-filters"></div>
       <p id="moodNote" class="mood-note" hidden></p>
     </section>
 
     <section class="manage-section">
-      <button id="addCafeButton" type="button" class="add-button">+ เพิ่มร้านคาเฟ่</button>
+      <div class="manage-bar">
+        <button id="addCafeButton" type="button" class="add-button">+ เพิ่มร้านคาเฟ่</button>
+        <p class="manage-hint">เจอร้านใหม่ที่ยังไม่มีในลิสต์? ช่วยกันเพิ่มได้เลย ข้อมูลจะถูกเก็บลงฐานข้อมูลจริง</p>
+      </div>
       <div id="cafeFormPanel" class="cafe-form" hidden>
         <h3 id="formTitle">เพิ่มร้านคาเฟ่</h3>
         <div class="form-grid">
@@ -66,16 +78,16 @@
     </section>
 
     <div class="result-bar">
-      <h2 id="resultTitle">คาเฟ่ทั้งหมดในตัวเมืองยะลา</h2>
+      <h2 id="resultTitle">คาเฟ่ทั้งหมดในยะลา</h2>
       <span id="resultCount" class="count"></span>
     </div>
     <div id="cafeList" class="cafe-grid"></div>
-    <p id="emptyMessage" class="empty" hidden>ไม่พบคาเฟ่ที่ตรงกับคำค้นหา ลองคำอื่นดูนะครับ</p>
+    <p id="emptyMessage" class="empty" hidden>ยังไม่พบร้านที่ตรงกับคำค้นหา ลองพิมพ์สั้นลง หรือเลือกโหมดด้านบนแทนครับ</p>
   </main>
 
   <footer class="footer">
-    <p>ที่นั่งชิว · รวมคาเฟ่ในตัวเมืองยะลาเพียงที่เดียว</p>
-    <p class="credit">ข้อมูลคาเฟ่จาก <a href="https://www.paknaidi.com/cafes-in-yala/" target="_blank" rel="noopener noreferrer">paknaidi.com</a> · รูปภาพจาก <a href="https://www.sararif.com/category/reviews/restuarant/" target="_blank" rel="noopener noreferrer">sararif.com</a></p>
+    <p>ที่นั่งชิว — คู่มือคาเฟ่ยะลา รวบรวมโดยคนรักกาแฟ เพื่อคนรักกาแฟ</p>
+    <p class="credit">ข้อมูลคาเฟ่อ้างอิงจาก <a href="https://www.paknaidi.com/cafes-in-yala/" target="_blank" rel="noopener noreferrer">paknaidi.com</a> · รูปภาพจาก <a href="https://www.sararif.com/category/reviews/restuarant/" target="_blank" rel="noopener noreferrer">sararif.com</a> · รีวิวทั้งหมดมาจากผู้ใช้งานจริง</p>
   </footer>
 
   <script src="script.js"></script>
